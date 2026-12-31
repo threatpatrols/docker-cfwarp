@@ -1,0 +1,87 @@
+[project]
+site_name = "docker-cfwarp"
+site_url = "https://threatpatrols.github.io/docker-cfwarp/"
+site_author = "Threat Patrols Pty Ltd"
+site_description = "Run Cloudflare WARP in Docker as a NAT gateway or GOST SOCKS5/HTTP proxy."
+repo_url = "https://github.com/threatpatrols/docker-cfwarp"
+repo_name = "threatpatrols/docker-cfwarp"
+copyright = "Copyright &copy; 2026 Threat Patrols Pty Ltd"
+docs_dir = "docs"
+
+nav = [
+  { "docker-cfwarp" = [
+    { "Home" = "index.md" },
+    { "Usage & Modes" = [
+      { "Proxy Mode" = "proxy-mode.md" },
+      { "NAT Gateway" = "nat-gateway.md" },
+      { "MASQUE Protocol" = "masque.md" },
+      { "Zero Trust" = "zero-trust.md" },
+      { "WARP Connector" = "warp-connector.md" },
+      { "Podman" = "podman.md" },
+    ] },
+    { "Operations & Troubleshooting" = [
+      { "Healthcheck & Watchdog" = "healthcheck.md" },
+      { "Host Connectivity" = "host-connectivity.md" },
+      { "TUN Not Permitted" = "tun-not-permitted.md" },
+    ] },
+  ] },
+  { "GitHub" = "https://github.com/threatpatrols" },
+]
+
+[project.theme]
+variant = "classic"
+language = "en"
+features = [
+  "navigation.expand",
+  "navigation.top",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue grey"
+accent = "teal"
+
+[project.theme.font]
+text = "Roboto"
+code = "Roboto Mono"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/threatpatrols/docker-cfwarp"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+meta = {}
+toc = { permalink = true }
+
+[project.markdown_extensions."pymdownx.inlinehilite"]
+[project.markdown_extensions."pymdownx.snippets"]
+[project.markdown_extensions."pymdownx.caret"]
+[project.markdown_extensions."pymdownx.details"]
+[project.markdown_extensions."pymdownx.keys"]
+[project.markdown_extensions."pymdownx.mark"]
+[project.markdown_extensions."pymdownx.smartsymbols"]
+[project.markdown_extensions."pymdownx.tilde"]
+
+[project.markdown_extensions."pymdownx.betterem"]
+smart_enable = "all"
+
+[project.markdown_extensions."pymdownx.highlight"]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+[project.markdown_extensions."pymdownx.superfences"]
+[project.markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+
+[project.markdown_extensions."pymdownx.tasklist"]
+custom_checkbox = true

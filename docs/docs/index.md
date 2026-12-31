@@ -1,0 +1,56 @@
+# docker-cfwarp
+
+Run [Cloudflare WARP](https://1.1.1.1/) in Docker, route container traffic via Cloudflare WARP acting as a NAT gateway, and expose a SOCKS5/HTTP proxy using [GOST](https://github.com/ginuerzh/gost).
+
+Maintained by **Threat Patrols Pty Ltd** at [github.com/threatpatrols/docker-cfwarp](https://github.com/threatpatrols/docker-cfwarp).
+
+## Quick Start
+
+Pull from GHCR:
+
+```shell
+docker pull ghcr.io/threatpatrols/docker-cfwarp:latest
+```
+
+Example `docker-compose.yml`:
+
+```yaml
+services:
+  warp:
+    image: ghcr.io/threatpatrols/docker-cfwarp:latest
+    container_name: warp
+    restart: always
+    device_cgroup_rules:
+      - 'c 10:200 rwm'
+    ports:
+      - "1080:1080"
+    environment:
+      - WARP_SLEEP=2
+    cap_add:
+      - MKNOD
+      - AUDIT_WRITE
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - ./data:/var/lib/cloudflare-warp
+```
+
+Verify connectivity:
+
+```bash
+curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
+```
+
+## Guides
+
+- [Proxy Mode](proxy-mode.md) — Use the container in WARP's proxy mode.
+- [NAT Gateway](nat-gateway.md) — Route traffic through the container as a NAT gateway instead of SOCKS5.
+- [MASQUE Protocol](masque.md) — Enable MASQUE, WARP's newer transport protocol.
+- [Zero Trust](zero-trust.md) — Connect the WARP client with Cloudflare Zero Trust.
+- [WARP Connector](warp-connector.md) — Configure a Cloudflare WARP Connector container.
+- [Podman](podman.md) — Run `docker-cfwarp` under Podman.
+- [Healthcheck & Watchdog](healthcheck.md) — Container health checks and supervisor egress watchdog.
+- [Host Connectivity](host-connectivity.md) — Resolve host connectivity issues under Zero Trust.
+- [TUN Not Permitted](tun-not-permitted.md) — Resolve `Operation not permitted` when opening `/dev/net/tun`.

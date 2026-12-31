@@ -104,5 +104,5 @@ Development and build tests live in [tests/](tests/README.md):
 
 ## Further reading
 
-- [docs/](docs/README.md)
+- Full documentation: [threatpatrols.github.io/docker-cfwarp](https://threatpatrols.github.io/docker-cfwarp/) (source in [docs/docs/](docs/docs/index.md))
 - How it works from the original author Caomingjun: [blog post](https://blog.caomingjun.com/run-cloudflare-warp-in-docker/en/#How-it-works).

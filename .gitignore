@@ -4,5 +4,9 @@ data/
 .secrets
 .vars
 
+# docs build output
+docs/site/
+docs/.cache/
+
 .idea/
 _dev/

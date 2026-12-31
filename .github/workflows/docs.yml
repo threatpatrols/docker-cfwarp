@@ -1,0 +1,35 @@
+name: Docs
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  docs-build:
+    if: github.event_name == 'pull_request'
+    uses: threatpatrols/github-workflows-public/.github/workflows/docs-zensical-build.yml@9a95152003a6778a0e4806f40463ab87a639f3c3 # v1.0.0
+    permissions:
+      contents: read
+
+  docs-deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    uses: threatpatrols/github-workflows-public/.github/workflows/docs-zensical.yml@9a95152003a6778a0e4806f40463ab87a639f3c3 # v1.0.0
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      deploy: true
