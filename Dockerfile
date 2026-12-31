@@ -71,8 +71,11 @@ ARG WARP_VERSION=latest
 ARG GOST_VERSION=latest
 ARG COMMIT_SHA=unknown
 
-LABEL org.opencontainers.image.authors="ndejong"
-LABEL org.opencontainers.image.url="https://github.com/threatpatrols/docker-cfwarp"
+LABEL org.opencontainers.image.authors="Threat Patrols Pty Ltd"
+LABEL org.opencontainers.image.vendor="Threat Patrols Pty Ltd"
+LABEL org.opencontainers.image.url="https://threatpatrols.github.io/docker-cfwarp/"
+LABEL org.opencontainers.image.source="https://github.com/threatpatrols/docker-cfwarp"
+LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 LABEL WARP_VERSION=${WARP_VERSION}
 LABEL GOST_VERSION=${GOST_VERSION}
 LABEL COMMIT_SHA=${COMMIT_SHA}

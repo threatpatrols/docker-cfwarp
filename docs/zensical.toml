@@ -1,5 +1,5 @@
 [project]
-site_name = "docker-cfwarp"
+site_name = "Threat Patrols docker-cfwarp"
 site_url = "https://threatpatrols.github.io/docker-cfwarp/"
 site_author = "Threat Patrols Pty Ltd"
 site_description = "Run Cloudflare WARP in Docker as a NAT gateway or GOST SOCKS5/HTTP proxy."
@@ -11,6 +11,7 @@ docs_dir = "docs"
 nav = [
   { "docker-cfwarp" = [
     { "Home" = "index.md" },
+    { "Configuration" = "configuration.md" },
     { "Usage & Modes" = [
       { "Proxy Mode" = "proxy-mode.md" },
       { "NAT Gateway" = "nat-gateway.md" },
@@ -24,13 +25,18 @@ nav = [
       { "Host Connectivity" = "host-connectivity.md" },
       { "TUN Not Permitted" = "tun-not-permitted.md" },
     ] },
+    { "License" = "license.md" },
   ] },
+  { "Packages" = "https://github.com/threatpatrols/docker-cfwarp/pkgs/container/docker-cfwarp" },
   { "GitHub" = "https://github.com/threatpatrols" },
+  { "Threat Patrols" = "https://www.threatpatrols.com" },
 ]
 
 [project.theme]
 variant = "classic"
 language = "en"
+logo = "assets/img/cfwarp-logo.svg"
+favicon = "assets/img/cfwarp-favicon.svg"
 features = [
   "navigation.expand",
   "navigation.top",

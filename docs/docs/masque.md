@@ -1,14 +1,14 @@
 # Enable MASQUE
 
-[MASQUE](https://blog.cloudflare.com/zero-trust-warp-with-a-masque/) is WARP's new protocol which is more unlikely to be block by firewall (of your company or ISP) than WireGuard.
+[MASQUE](https://blog.cloudflare.com/zero-trust-warp-with-a-masque/) is WARP's newer transport protocol, which is less likely to be blocked by corporate or ISP firewalls than WireGuard.
 
-If you are using Zero Trust, go to Cloudflare Zero Trust portal and set [device tunnel protocol](https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/configure-warp/warp-settings/#device-tunnel-protocol) to MASQUE.
+If you are using Zero Trust, go to the Cloudflare Zero Trust portal and set the [device tunnel protocol](https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/configure-warp/warp-settings/#device-tunnel-protocol) to MASQUE.
 
-If you are using consumer account, you can enable MASQUE by following the steps below:
+If you are using a consumer account, you can enable MASQUE by following the steps below:
 
-1. run `docker exec -it warp bash` to get into the container shell
-2. run `warp-cli tunnel protocol set MASQUE` to enable MASQUE
-3. run `warp-cli settings list` to check if MASQUE is enabled
+1. Run `docker exec -it warp bash` to enter the container shell.
+2. Run `warp-cli --accept-tos tunnel protocol set MASQUE` to enable MASQUE.
+3. Run `warp-cli --accept-tos settings list` to verify that MASQUE is enabled.
 
 ## QLog
 

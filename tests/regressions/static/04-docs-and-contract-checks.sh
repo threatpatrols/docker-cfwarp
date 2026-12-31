@@ -38,13 +38,18 @@ assert_contains "$dockerfile_text" "CMD /healthcheck/index.sh" "Dockerfile prese
 assert_contains "$dockerfile_text" "sha256sum -c" "Dockerfile verifies gost SHA256 checksum"
 assert_contains "$dockerfile_text" "ldd" "Dockerfile checks warp-svc/warp-cli shared library linkage"
 
-# 3. Every ENV declared in Dockerfile must be documented in README.md
+# 3. Every ENV declared in Dockerfile must be documented in README.md and docs/docs/configuration.md
 readme_text="$(cat README.md)"
+config_doc_text="$(cat docs/docs/configuration.md)"
 missing_envs=()
+missing_config_envs=()
 while IFS= read -r env_name; do
     [ -z "$env_name" ] && continue
     if ! grep -qF "\`${env_name}\`" <<< "$readme_text"; then
         missing_envs+=("$env_name")
+    fi
+    if ! grep -qF "\`${env_name}\`" <<< "$config_doc_text"; then
+        missing_config_envs+=("$env_name")
     fi
 done < <(awk '/^ENV / { split($2, a, "="); print a[1] }' Dockerfile)
 
@@ -54,12 +59,18 @@ else
     fail "Undocumented Dockerfile ENV(s) in README.md" "${missing_envs[*]}"
 fi
 
-# 4. No stale upstream caomingjun/warp image references in active configs/docs
-stale_refs="$(grep -rn 'caomingjun/warp' docker-compose.yml README.md \
-    docs/healthcheck.md docs/host-connectivity.md docs/masque.md \
-    docs/nat-gateway.md docs/podman.md docs/proxy-mode.md \
-    docs/warp-connector.md docs/zero-trust.md 2>/dev/null || true)"
+if [ "${#missing_config_envs[@]}" -eq 0 ]; then
+    pass "All Dockerfile ENV variables are documented in docs/docs/configuration.md"
+else
+    fail "Undocumented Dockerfile ENV(s) in docs/docs/configuration.md" "${missing_config_envs[*]}"
+fi
+
+# 4. No stale upstream caomingjun/warp image references or raw GitHub alert syntax in active docs
+stale_refs="$(grep -rn 'caomingjun/warp' docker-compose.yml README.md docs/docs/*.md 2>/dev/null || true)"
 assert_eq "$stale_refs" "" "No stale caomingjun/warp image references in active docs/compose"
+
+raw_alerts="$(grep -rnE '^>\s*\[!(NOTE|WARNING|CAUTION|TIP|IMPORTANT)\]' docs/docs/*.md 2>/dev/null || true)"
+assert_eq "$raw_alerts" "" "No raw GitHub alert syntax in Zensical docs (use !!! admonitions)"
 
 # 5. GitHub Actions workflow invariants
 if command -v python3 >/dev/null 2>&1 && python3 -c 'import yaml' >/dev/null 2>&1; then

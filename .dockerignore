@@ -1,0 +1,14 @@
+.git
+.github
+.agents
+.idea
+_dev
+data
+docs
+tests
+.gitignore
+.secrets
+.vars
+docker-compose.yml
+Makefile
+README.md

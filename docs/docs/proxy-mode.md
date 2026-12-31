@@ -1,24 +1,27 @@
 # Use the proxy mode of WARP
 
-> [!NOTE]
-> This article is based on the current WARP documentation, and the WARP commands may be changed by Cloudflare in the future. If you encounter any issues during following the instructions, please open an issue.
+!!! note
+    This article is based on the current WARP documentation, and WARP CLI commands may be changed by Cloudflare in the future. If you encounter any issues while following these instructions, please open an issue.
 
-> [!WARNING]
-> UDP support is not available in the proxy mode of WARP.
+!!! warning
+    UDP support is not available in the proxy mode of WARP.
 
 Use `docker exec -it warp bash` to get into the container and run the following commands:
 
 ```bash
-warp-cli mode proxy
-warp-cli proxy port 40000
+warp-cli --accept-tos mode proxy
+warp-cli --accept-tos proxy port 40000
 ```
 
 Create a new healthcheck script `new-healthcheck.sh` with content:
 
 ```bash
 #!/bin/bash
+set -euo pipefail
 
-curl -fsS --max-time 4 --socks5-hostname 127.0.0.1:1080 "https://cloudflare.com/cdn-cgi/trace" | grep -qE "warp=(plus|on)" || exit 1
+trace_url="${WARP_TRACE_URL:-https://cloudflare.com/cdn-cgi/trace}"
+trace_output="$(curl -fsS --max-time 4 --socks5-hostname 127.0.0.1:1080 "$trace_url")" || exit 1
+grep -qE '^warp=(plus|on)$' <<< "$trace_output" || exit 1
 exit 0
 ```
 

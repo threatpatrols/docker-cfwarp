@@ -34,10 +34,10 @@ build:
 	docker build -t docker-cfwarp .
 
 docs-sync:
-	cd docs && $(DOCS_UV) sync
+	cd docs && $(DOCS_UV) sync --locked
 
 docs-build:
-	cd docs && $(DOCS_UV) run zensical build --clean --strict
+	cd docs && $(DOCS_UV) sync --locked && $(DOCS_UV) run zensical build --clean --strict
 
 docs-serve:
 	cd docs && $(DOCS_UV) run zensical serve

@@ -1,20 +1,20 @@
 # Setting up as WARP connector
 
-> [!CAUTION]
-> **This article is out-of-date.** Cloudflare has changed their document. The `mdm.xml` file instruction are no longer exist in the [link](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/#4-install-a-warp-connector) of step 1. You can find it in [Wayback Machine](https://web.archive.org/web/20240128042134/https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/). **However, it may not work as expected due to the changes made by Cloudflare.** Please use at your own risk.
-> 
-> We are discussing this issue in [#68](https://github.com/cmj2002/warp-docker/issues/68).
+!!! danger "Out of date"
+    **This article is out of date.** Cloudflare has changed its documentation and the `mdm.xml` instructions no longer exist at the [link](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/#4-install-a-warp-connector) in step 1. An archived copy is available on the [Wayback Machine](https://web.archive.org/web/20240128042134/https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/), **however it may not work as expected due to Cloudflare changes**. Use at your own risk.
 
-If you want to setup [WARP Connector](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector)
+    See upstream discussion in [cmj2002/warp-docker#68](https://github.com/cmj2002/warp-docker/issues/68).
 
-> [!NOTE]
-> If you have already started the container, stop it and delete the data directory.
+If you want to set up [WARP Connector](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector):
+
+!!! note
+    If you have already started the container, stop it and delete the `./data` directory before continuing.
 
 1. Create `mdm.xml` as explained in Cloudflare WARP Connector [step 4](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/#4-install-a-warp-connector)
-2. Mount the `mdm.xml` to path `/var/lib/cloudflare-warp/mdm.xml`
+2. Mount `mdm.xml` to `/var/lib/cloudflare-warp/mdm.xml`
 3. Start the container
 
-Sample Docker Compose File:
+Sample Docker Compose file:
 
 ```yaml
 services:
@@ -30,6 +30,8 @@ services:
     environment:
       - WARP_SLEEP=2
     cap_add:
+      - MKNOD
+      - AUDIT_WRITE
       - NET_ADMIN
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=0

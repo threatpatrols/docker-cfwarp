@@ -1,8 +1,8 @@
 # Podman
 
-[Podman](https://podman.io/) have [more strict security settings than Docker](https://blog.caomingjun.com/linux-capabilities-in-docker-and-podman/en/), so you need to add more capabilities to the container to make it work properly. If your podman is not a rootless installation, you can use the default `docker-compose.yml` file, as the additional capabilities required by the container are already included in the default configuration.
+[Podman](https://podman.io/) has [stricter default security settings than Docker](https://blog.caomingjun.com/linux-capabilities-in-docker-and-podman/en/), so additional capabilities are required for the container to work properly. If your Podman installation is rootful, you can use the default `docker-compose.yml` file, as the additional capabilities (`MKNOD`, `AUDIT_WRITE`, `NET_ADMIN`) are already included.
 
-[Rootless Podman have more limitations](https://github.com/containers/podman/issues/7866). You can try to mount `/dev/tun` to avoid permission issues. Here is an example command to run the container with Podman:
+[Rootless Podman has additional limitations](https://github.com/containers/podman/issues/7866). You can mount `/dev/net/tun` to avoid permission issues. Example command to run the container with Podman:
 
 ```bash
 podman run -d \
@@ -18,5 +18,5 @@ podman run -d \
   ghcr.io/threatpatrols/docker-cfwarp:latest
 ```
 
-> [!NOTE]
-> I am not a Podman user, the example command is [written by @tony-sung](https://github.com/cmj2002/warp-docker/issues/30#issuecomment-2371448959).
+!!! note
+    This community-contributed Podman example was originally shared by [@tony-sung](https://github.com/cmj2002/warp-docker/issues/30#issuecomment-2371448959).

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="docker-cfwarp favicon">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#607d8b" />
+  <path d="M 38 86 H 92 C 103 86 112 77 112 66 C 112 56 104 48 94 47 C 90 34 78 24 64 24 C 48 24 35 36 33 52 C 23 54 16 62 16 71 C 16 80 26 86 38 86 Z" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 44 64 H 84 M 72 52 L 84 64 L 72 76" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

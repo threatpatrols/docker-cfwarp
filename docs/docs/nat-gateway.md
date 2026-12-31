@@ -2,7 +2,7 @@
 
 Instead of using a SOCKS5 proxy, you can also route your traffic to `docker-cfwarp`, with `WARP_ENABLE_NAT=1` and correct forwarding settings.
 
-![Use docker-cfwarp as a NAT gateway](images/nat-gateway-tldr.png)
+![Use docker-cfwarp as a NAT gateway](images/nat-gateway-tldr.svg)
 
 ## Steps
 - Turn on nat by set `WARP_ENABLE_NAT=1`.

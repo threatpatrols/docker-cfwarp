@@ -45,6 +45,7 @@ curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
 
 ## Guides
 
+- [Configuration](configuration.md) — Environment variables, persistence, image tags, and local testing.
 - [Proxy Mode](proxy-mode.md) — Use the container in WARP's proxy mode.
 - [NAT Gateway](nat-gateway.md) — Route traffic through the container as a NAT gateway instead of SOCKS5.
 - [MASQUE Protocol](masque.md) — Enable MASQUE, WARP's newer transport protocol.
@@ -54,3 +55,4 @@ curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
 - [Healthcheck & Watchdog](healthcheck.md) — Container health checks and supervisor egress watchdog.
 - [Host Connectivity](host-connectivity.md) — Resolve host connectivity issues under Zero Trust.
 - [TUN Not Permitted](tun-not-permitted.md) — Resolve `Operation not permitted` when opening `/dev/net/tun`.
+- [License](license.md) — GPL-3.0 license and upstream attribution.
