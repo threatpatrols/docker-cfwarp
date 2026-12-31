@@ -12,22 +12,23 @@ nav = [
   { "docker-cfwarp" = [
     { "Home" = "index.md" },
     { "Configuration" = "configuration.md" },
-    { "Usage & Modes" = [
-      { "Proxy Mode" = "proxy-mode.md" },
-      { "NAT Gateway" = "nat-gateway.md" },
-      { "MASQUE Protocol" = "masque.md" },
-      { "Zero Trust" = "zero-trust.md" },
-      { "WARP Connector" = "warp-connector.md" },
-      { "Podman" = "podman.md" },
-    ] },
-    { "Operations & Troubleshooting" = [
-      { "Healthcheck & Watchdog" = "healthcheck.md" },
-      { "Host Connectivity" = "host-connectivity.md" },
-      { "TUN Not Permitted" = "tun-not-permitted.md" },
-    ] },
     { "License" = "license.md" },
   ] },
+  { "Usage & Modes" = [
+    { "Proxy Mode" = "proxy-mode.md" },
+    { "NAT Gateway" = "nat-gateway.md" },
+    { "MASQUE Protocol" = "masque.md" },
+    { "Zero Trust" = "zero-trust.md" },
+    { "WARP Connector" = "warp-connector.md" },
+    { "Podman" = "podman.md" },
+  ] },
+  { "Operations" = [
+    { "Healthcheck & Watchdog" = "healthcheck.md" },
+    { "Host Connectivity" = "host-connectivity.md" },
+    { "TUN Not Permitted" = "tun-not-permitted.md" },
+  ] },
   { "Packages" = "https://github.com/threatpatrols/docker-cfwarp/pkgs/container/docker-cfwarp" },
+  { "Releases" = "https://github.com/threatpatrols/docker-cfwarp/releases" },
   { "GitHub" = "https://github.com/threatpatrols" },
   { "Threat Patrols" = "https://www.threatpatrols.com" },
 ]
