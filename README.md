@@ -41,6 +41,9 @@ services:
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=0
       - net.ipv4.conf.all.src_valid_mark=1
+      # - net.ipv4.ip_forward=1 # required for WARP_ENABLE_NAT=1
+      # - net.ipv6.conf.all.forwarding=1 # required for WARP_ENABLE_NAT=1
+      # - net.ipv6.conf.all.accept_ra=2 # required for WARP_ENABLE_NAT=1
     volumes:
       - ./data:/var/lib/cloudflare-warp
 ```
@@ -51,10 +54,11 @@ Start it:
 docker compose up -d
 ```
 
-Check it works:
+Check it works (SOCKS5 or HTTP proxy):
 
 ```bash
 curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
+curl -x http://127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
 ```
 
 If the output contains `warp=on` or `warp=plus`, WARP is connected.
@@ -69,7 +73,7 @@ If the output contains `warp=on` or `warp=plus`, WARP is connected.
 - `REGISTER_WHEN_MDM_EXISTS` - set to register a consumer account even when `mdm.xml` exists.
 - `DEBUG_ENABLE_QLOG` - set to enable WARP QLog debugging output (disabled by default to avoid excessive disk usage).
 - `EGRESS_FAIL_THRESHOLD` - number of consecutive failed egress checks before the entrypoint supervisor exits the container so the restart policy recovers it (default `8`, roughly 35-70 seconds of consecutive failures at the default 5-second check interval; `0` disables the watchdog). Without this, a dead or wedged `warp-svc` would leave a running but unhealthy container since Docker restart policies act on container exit, not health status.
-- `EGRESS_CHECK_INTERVAL` - seconds between supervisor egress checks (default `5`; process liveness for `warp-svc` and `gost` is still checked every 5 seconds).
+- `EGRESS_CHECK_INTERVAL` - seconds between supervisor egress checks (default `5`; process liveness for `warp-svc` and `gost` is checked at least every 5 seconds).
 - `EGRESS_GRACE_PERIOD` - seconds after starting `gost` before the supervisor begins egress checks (default `15`; `0` disables the startup grace period).
 - `WARP_TRACE_URL` - trace endpoint queried by the healthcheck and supervisor egress watchdog (default `https://cloudflare.com/cdn-cgi/trace`, e.g. set `https://1.1.1.1/cdn-cgi/trace` to avoid DNS lookups).
 
@@ -78,8 +82,7 @@ changing `WARP_LICENSE_KEY`.
 
 ## Image tags
 
-Tags use the format `{WARP_VERSION}-{GOST_VERSION}`, e.g. `2026.7.1377.0-2.12.0`.
-`latest` always points at the most recent build.
+Multi-arch images (`linux/amd64`, `linux/arm64`) are published with tags `latest`, `{WARP_VERSION}-{GOST_VERSION}` (e.g. `2026.7.1377.0-2.12.0`), and `{WARP_VERSION}-{GOST_VERSION}-{COMMIT_SHA}`.
 
 ## Building
 

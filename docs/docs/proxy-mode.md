@@ -1,10 +1,13 @@
-# Use the proxy mode of WARP
+# Proxy Mode
 
 !!! note
     This article is based on the current WARP documentation, and WARP CLI commands may be changed by Cloudflare in the future. If you encounter any issues while following these instructions, please open an issue.
 
 !!! warning
     UDP support is not available in the proxy mode of WARP.
+
+!!! tip "Avoid watchdog restarts during setup"
+    Switching WARP to proxy mode makes the default direct egress check report `warp=off` until `new-healthcheck.sh` is mounted, which triggers a supervisor restart after ~35 seconds. Set `EGRESS_FAIL_THRESHOLD=0` temporarily during setup (or mount `new-healthcheck.sh` immediately after running the two `warp-cli` commands below).
 
 Use `docker exec -it warp bash` to get into the container and run the following commands:
 

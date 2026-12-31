@@ -1,16 +1,16 @@
-# Setting up as WARP connector
+# WARP Connector
 
 !!! danger "Out of date"
-    **This article is out of date.** Cloudflare has changed its documentation and the `mdm.xml` instructions no longer exist at the [link](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/#4-install-a-warp-connector) in step 1. An archived copy is available on the [Wayback Machine](https://web.archive.org/web/20240128042134/https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/), **however it may not work as expected due to Cloudflare changes**. Use at your own risk.
+    **This article is out of date.** Cloudflare has reorganized its Zero Trust documentation and the legacy `mdm.xml` WARP Connector page no longer exists. An archived copy is available on the [Wayback Machine](https://web.archive.org/web/20240128042134/https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/), **however it may not work as expected due to Cloudflare changes**. Use at your own risk.
 
-    See upstream discussion in [cmj2002/warp-docker#68](https://github.com/cmj2002/warp-docker/issues/68).
+    See upstream discussion in [cmj2002/warp-docker#68](https://github.com/cmj2002/warp-docker/issues/68) and current [Cloudflare Zero Trust documentation](https://developers.cloudflare.com/cloudflare-one/).
 
-If you want to set up [WARP Connector](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector):
+To attempt a legacy `mdm.xml` WARP Connector setup:
 
 !!! note
     If you have already started the container, stop it and delete the `./data` directory before continuing.
 
-1. Create `mdm.xml` as explained in Cloudflare WARP Connector [step 4](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-connector/#4-install-a-warp-connector)
+1. Create `mdm.xml` following Cloudflare's WARP Connector / MDM configuration documentation (or the archived guide linked above)
 2. Mount `mdm.xml` to `/var/lib/cloudflare-warp/mdm.xml`
 3. Start the container
 

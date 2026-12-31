@@ -59,6 +59,10 @@ code = "Roboto Mono"
 icon = "fontawesome/brands/github"
 link = "https://github.com/threatpatrols/docker-cfwarp"
 
+[[project.extra.social]]
+icon = "octicons/browser-16"
+link = "https://www.threatpatrols.com"
+
 [project.markdown_extensions]
 abbr = {}
 admonition = {}

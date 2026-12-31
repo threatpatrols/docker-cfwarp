@@ -1,9 +1,33 @@
-# Health check
+# Healthcheck & Watchdog
 
-The health check of the container will verify if the WARP client inside the container is working properly. Specifically, 10 seconds after starting, a check will be performed every 15 seconds. If the inspection fails for 3 consecutive times, the container will be marked as unhealthy.
+## Docker Healthcheck
 
-Note that Docker restart policies act on container **exit**, not on health status, so an unhealthy container is not restarted by Docker by itself. Recovery comes from the entrypoint supervisor: if the `warp-svc` daemon or the `gost` proxy dies, or if the WARP egress check (`healthcheck/connected-to-warp.sh`) fails `EGRESS_FAIL_THRESHOLD` consecutive times (default `8`, roughly 35-70 seconds of consecutive failures at the default `EGRESS_CHECK_INTERVAL=5` after the initial `EGRESS_GRACE_PERIOD=15` startup grace period; set `EGRESS_FAIL_THRESHOLD=0` to disable the watchdog), the supervisor exits the container and the restart policy brings it back up. You can also override `WARP_TRACE_URL` (default `https://cloudflare.com/cdn-cgi/trace`) if you want the trace check to hit an IP directly such as `https://1.1.1.1/cdn-cgi/trace`. Registration is persisted in the data volume, so the restart does not need to re-register; warp-svc also reconnects on its own after a restart, while a deliberate `warp-cli disconnect` is preserved. Note that with the watchdog enabled, a deliberately disconnected container will be restarted repeatedly (the persisted disconnect survives every restart and the egress check keeps failing); set `EGRESS_FAIL_THRESHOLD=0` for the duration of any debugging that needs WARP to stay down.
+The container ships a Docker `HEALTHCHECK` (`--interval=15s --timeout=5s --start-period=10s --retries=3`) that runs `/healthcheck/index.sh`. By default it verifies live WARP egress by querying `WARP_TRACE_URL` (`https://cloudflare.com/cdn-cgi/trace`, with a 4-second `curl --max-time 4` cap) for `warp=on` or `warp=plus`. After 3 consecutive failures, Docker marks the container `unhealthy`.
 
-By default, the health check verifies live WARP egress by querying `WARP_TRACE_URL` (`cdn-cgi/trace`) for `warp=on` or `warp=plus`. Sometimes you may face a [host connectivity issue](host-connectivity.md), which is not covered by the default health check. If `BETA_FIX_HOST_CONNECTIVITY=1` is passed, host connectivity check will be added to the health check. If the check fails, the container will automatically fix it. This may prevent you from accessing certain intranet services of your organization, as the docker network subnet may conflict with the addresses of these services. This is a beta feature and may not work in all cases. If you encounter any issues, please report them.
+Inspect health status at any time:
 
-If you don't want the container to restart automatically, you can remove `restart: always` from the `docker-compose.yml`. You can also modify the parameters of the health check through the `docker-compose.yml`.
+```bash
+docker ps --filter name=warp
+docker inspect --format '{{json .State.Health}}' warp | jq .
+```
+
+## Entrypoint Supervisor & Egress Watchdog
+
+Docker restart policies act on container **exit**, not on health status, so an unhealthy container is not restarted by Docker alone. Recovery comes from the entrypoint supervisor:
+
+- **Process liveness:** Checks that `warp-svc` and `gost` are running at least every 5 seconds; if either dies, the container exits so Docker restarts it.
+- **Egress watchdog:** After an initial `EGRESS_GRACE_PERIOD` (default `15`s), runs `/healthcheck/connected-to-warp.sh` every `EGRESS_CHECK_INTERVAL` (default `5`s). After `EGRESS_FAIL_THRESHOLD` consecutive failures (default `8`, ~35–70s), the supervisor exits the container so Docker's restart policy recovers it.
+- **Custom trace URL:** Set `WARP_TRACE_URL` (e.g. `https://1.1.1.1/cdn-cgi/trace`) to avoid DNS lookups during checks.
+
+Registration is persisted in `/var/lib/cloudflare-warp`, so restarts reuse the existing registration and reconnect automatically.
+
+!!! warning "Deliberate disconnect & Zero Trust enrollment"
+    A deliberate `warp-cli disconnect` is persisted in `./data`. With the watchdog enabled, a disconnected container (or one mid-Zero Trust enrollment) will be restarted repeatedly. Set `EGRESS_FAIL_THRESHOLD=0` during debugging or interactive enrollment.
+
+## Host Connectivity Check
+
+If you experience a [host connectivity issue](host-connectivity.md), setting `BETA_FIX_HOST_CONNECTIVITY=1` adds a host-connectivity check and automatic `nftables`/ip-rule fix inside Docker's 15-second `HEALTHCHECK` (`/healthcheck/index.sh` — not the entrypoint's 5-second egress loop).
+
+**Note:** This beta feature may interfere with access to certain corporate intranet services whose subnets overlap with Docker networks.
+
+To disable automatic container restarts, remove `restart: always` from `docker-compose.yml`. You can also override `healthcheck:` parameters directly in `docker-compose.yml`.

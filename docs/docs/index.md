@@ -2,8 +2,6 @@
 
 Run [Cloudflare WARP](https://1.1.1.1/) in Docker, route container traffic via Cloudflare WARP acting as a NAT gateway, and expose a SOCKS5/HTTP proxy using [GOST](https://github.com/ginuerzh/gost).
 
-Maintained by **Threat Patrols Pty Ltd** at [github.com/threatpatrols/docker-cfwarp](https://github.com/threatpatrols/docker-cfwarp).
-
 ## Quick Start
 
 Pull from GHCR:
@@ -37,10 +35,20 @@ services:
       - ./data:/var/lib/cloudflare-warp
 ```
 
-Verify connectivity:
+Start the container:
 
 ```bash
+docker compose up -d
+```
+
+Verify connectivity via SOCKS5 or HTTP proxy (look for `warp=on` or `warp=plus` in the output):
+
+```bash
+# SOCKS5 proxy
 curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
+
+# HTTP proxy
+curl -x http://127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
 ```
 
 ## Guides
@@ -56,3 +64,7 @@ curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace
 - [Host Connectivity](host-connectivity.md) — Resolve host connectivity issues under Zero Trust.
 - [TUN Not Permitted](tun-not-permitted.md) — Resolve `Operation not permitted` when opening `/dev/net/tun`.
 - [License](license.md) — GPL-3.0 license and upstream attribution.
+
+---
+
+Maintained by Threat Patrols Pty Ltd at [github.com/threatpatrols/docker-cfwarp](https://github.com/threatpatrols/docker-cfwarp).

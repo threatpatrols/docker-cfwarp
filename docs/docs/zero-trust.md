@@ -1,6 +1,11 @@
-# Use with Cloudflare Zero Trust
+# Zero Trust
 
-If you want to use the WARP client with Cloudflare Zero Trust, just start the container without specifying license key, use `docker exec -it warp bash` to get into the container and follow these steps:
+!!! warning "Disable the egress watchdog during enrollment"
+    Deleting the default registration causes `connected-to-warp.sh` to return `warp=off`. With the default egress watchdog enabled (`EGRESS_FAIL_THRESHOLD=8`, `EGRESS_CHECK_INTERVAL=5`), the supervisor will exit and restart the container after ~35 seconds and auto-register a fresh consumer account before you finish browser SSO login.
+
+    Set `EGRESS_FAIL_THRESHOLD=0` in your `docker-compose.yml` (and recreate the container) before starting enrollment, then remove it or restore `EGRESS_FAIL_THRESHOLD=8` once `warp-cli --accept-tos status` reports `Connected`.
+
+If you want to use the WARP client with Cloudflare Zero Trust, start the container without a license key and with `EGRESS_FAIL_THRESHOLD=0`, enter the container with `docker exec -it warp bash`, and follow these steps:
 
 1. `warp-cli --accept-tos registration delete` to delete the current registration
 2. `warp-cli --accept-tos registration new <your-team-name>` to enroll the device
@@ -13,4 +18,4 @@ If you want to use the WARP client with Cloudflare Zero Trust, just start the co
 9. Wait until `warp-cli --accept-tos status` shows `Connected`.
 10. Try `curl --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace` to verify the connection.
 
-This is only needed for the first time. After the device is enrolled, the registration information will be stored in the `./data` directory, if you don't delete them, the container will automatically use the registration information to connect to the WARP service after restart or recreate.
+This is only needed the first time. After the device is enrolled, the registration information is stored in the `./data` directory. As long as you keep that volume intact, the container will automatically reuse the registration after restart or recreate.

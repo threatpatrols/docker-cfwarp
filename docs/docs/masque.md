@@ -1,4 +1,4 @@
-# Enable MASQUE
+# MASQUE Protocol
 
 [MASQUE](https://blog.cloudflare.com/zero-trust-warp-with-a-masque/) is WARP's newer transport protocol, which is less likely to be blocked by corporate or ISP firewalls than WireGuard.
 

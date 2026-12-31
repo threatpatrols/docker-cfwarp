@@ -18,5 +18,8 @@ podman run -d \
   ghcr.io/threatpatrols/docker-cfwarp:latest
 ```
 
+!!! tip "SELinux hosts (Fedora / RHEL)"
+    On SELinux-enforcing hosts, append `:Z` to the volume mount (`-v ./data:/var/lib/cloudflare-warp:Z`) so the container can write registration state to `./data`.
+
 !!! note
     This community-contributed Podman example was originally shared by [@tony-sung](https://github.com/cmj2002/warp-docker/issues/30#issuecomment-2371448959).
